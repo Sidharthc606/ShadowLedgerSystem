@@ -1,0 +1,30 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: shadow-ledger-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ledgerdb
+    username: ledger
+    password: ledger=
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+  config:
+    import: "classpath:kafka.yml"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics

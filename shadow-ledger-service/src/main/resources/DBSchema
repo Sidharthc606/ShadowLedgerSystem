@@ -1,0 +1,9 @@
+CREATE TABLE ledger_events (
+    id BIGSERIAL PRIMARY KEY,
+    event_id VARCHAR(50) UNIQUE NOT NULL,
+    account_id VARCHAR(50) NOT NULL,
+    type VARCHAR(10) CHECK (type IN ('debit', 'credit')),
+    amount NUMERIC(12,2) NOT NULL,
+    event_timestamp BIGINT NOT NULL,
+    created_at TIMESTAMP DEFAULT now()
+);

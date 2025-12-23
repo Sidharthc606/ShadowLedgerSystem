@@ -1,0 +1,20 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: drift-correction-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ledgerdb
+    username: ledger
+    password: ledger
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: none
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics

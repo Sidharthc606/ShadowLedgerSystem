@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      routes:
+        - id: event-service
+          uri: http://event-service:8081
+          predicates:
+            - Path=/events/**
+
+        - id: drift-service
+          uri: http://drift-correction-service:8083
+          predicates:
+            - Path=/drift-check/**,/correct/**
+
+jwt:
+  secret: djcniureniquneakjsniwn
+  expiration-ms: 3600000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
